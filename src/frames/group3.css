@@ -1,0 +1,5 @@
+/* Group 3: the dungeon was laid out at a fixed 1200 x 800; fill the frame instead. */
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0 !important; padding: 0 !important; background: #000; display: block !important; }
+body > div:first-of-type { width: 100vw !important; height: 100vh !important; }
+#dungeonCanvas { width: 100% !important; height: 100% !important; border: 0 !important; display: block; }

@@ -1,0 +1,54 @@
+newmtl initialShadingGroup
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+Ni 0.00
+newmtl lambert2SG
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+map_Kd Cobble_wall_Base_color.png
+bump  -bm 1 Cobble_wall_Normal_OpenGL.png
+Ni 1.00
+newmtl phong2SG
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+map_Kd torch_initialShadingGroup_BaseColor.png
+bump  -bm 1 torch_initialShadingGroup_Normal.png
+Ni 1.00
+Ks 1.00 1.00 1.00
+Ns 18.00
+newmtl phong3SG
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+map_Kd initialShadingGroup_Base_color.png
+bump  -bm 1 initialShadingGroup_Normal_DirectX.png
+Ni 1.00
+Ks 0.50 0.50 0.50
+Ns 18.00
+newmtl phong4SG
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+map_Kd initialShadingGroup_Base_color.png
+bump  -bm 1 initialShadingGroup_Normal.png
+Ni 1.00
+Ks 0.31 0.31 0.31
+Ns -1.00
+newmtl phong5SG
+illum 4
+Kd 0.00 0.00 0.00
+Ka 0.00 0.00 0.00
+Tf 1.00 1.00 1.00
+map_Kd Teeth_Base_color.png
+bump  -bm 0.290323 Teeth_Normal_DirectX.png
+Ni 1.00
+Ks 0.00 0.00 0.00
+Ns 98.00

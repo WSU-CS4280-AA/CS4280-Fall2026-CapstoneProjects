@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS 4280 Capstone Showcase · Real-time WebGPU scenes built by students</title>
+    <meta
+      name="description"
+      content="Four real-time 3D scenes built from scratch in WebGPU by students in CS 4280, Computer Graphics. No engines, no 3D libraries."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Cpath d='M16 7 26 25H6z' fill='none' stroke='%23ededee' stroke-width='2'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="#/" aria-label="Showcase home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 19.5H3z" /></svg>
+        <span><strong data-course="code"></strong> <span data-course="name"></span></span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#/" data-nav="projects">Projects</a>
+        <a href="#/course" data-nav="course">The course</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Home view -->
+      <section class="view view-home" data-view="home">
+        <div class="hero">
+          <p class="eyebrow">Capstone showcase · <span data-course="term"></span></p>
+          <h1 class="hero-title" data-course="headline"></h1>
+          <p class="hero-intro" data-course="intro"></p>
+          <dl class="stats" id="stats"></dl>
+        </div>
+
+        <div class="section-head" id="projects">
+          <h2>The projects</h2>
+          <p>Each one runs live in your browser. Pick one to open it.</p>
+        </div>
+        <ol class="grid" id="project-grid"></ol>
+
+        <section class="course" id="course" aria-labelledby="course-title">
+          <div class="section-head">
+            <h2 id="course-title">What the course covers</h2>
+            <p>
+              Every technique in these scenes was built up over the semester, one assignment at a
+              time, before the teams put it all together.
+            </p>
+          </div>
+          <ul class="learn" id="learn"></ul>
+        </section>
+      </section>
+
+      <!-- Project view -->
+      <section class="view view-project" data-view="project" hidden>
+        <nav class="switcher" aria-label="Projects" id="switcher"></nav>
+
+        <div class="stage">
+          <div class="frame" id="frame">
+            <img class="frame-poster" id="frame-poster" alt="" />
+            <div class="frame-cover" id="frame-cover">
+              <button class="launch" id="launch" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                <span>Launch scene</span>
+              </button>
+              <p class="frame-hint" id="frame-hint"></p>
+            </div>
+            <div class="frame-nogpu" id="frame-nogpu" hidden>
+              <p class="nogpu-title">This scene needs WebGPU.</p>
+              <p>Open this page in a recent version of Chrome or Edge on a desktop or laptop to run it live.</p>
+            </div>
+          </div>
+          <div class="frame-bar">
+            <span class="frame-status" id="frame-status">Not running</span>
+            <div class="frame-actions">
+              <button type="button" class="ghost" id="stop" hidden>Stop</button>
+              <button type="button" class="ghost" id="fullscreen" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                </svg>
+                Full screen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <header class="details-head">
+            <p class="eyebrow" id="project-number"></p>
+            <h1 class="project-title" id="project-title"></h1>
+            <p class="project-premise" id="project-premise"></p>
+          </header>
+
+          <div class="details-grid">
+            <section aria-labelledby="controls-title">
+              <h2 class="label" id="controls-title">How to play</h2>
+              <ul class="controls" id="project-controls"></ul>
+            </section>
+            <section aria-labelledby="tech-title">
+              <h2 class="label" id="tech-title">Under the hood</h2>
+              <ul class="tech" id="project-tech"></ul>
+            </section>
+          </div>
+
+          <section aria-labelledby="team-title">
+            <h2 class="label" id="team-title">The team</h2>
+            <ul class="team" id="project-team"></ul>
+          </section>
+
+          <p class="source" id="project-source"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <span data-course="code"></span> <span data-course="name"></span> · Student capstone projects,
+        shown with the students' permission.
+      </p>
+      <p>Built with WebGPU, WGSL, and plain JavaScript.</p>
+    </footer>
+
+    <script type="module" src="/src/shell/main.js"></script>
+  </body>
+</html>

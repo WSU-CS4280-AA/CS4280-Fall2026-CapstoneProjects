@@ -1,0 +1,155 @@
+{
+  "course": {
+    "code": "CS 4280",
+    "name": "Computer Graphics",
+    "term": "Fall 2026",
+    "headline": "Four worlds, built from scratch.",
+    "intro": "Capstone projects from CS 4280. In four weeks, teams of three and four built real-time 3D scenes in raw WebGPU and WGSL, with their own matrix math, scene graphs, lighting, and textures. No game engines, no 3D libraries.",
+    "stats": [
+      { "value": "4", "label": "projects" },
+      { "value": "13", "label": "students" },
+      { "value": "4", "label": "weeks" },
+      { "value": "0", "label": "engines" }
+    ],
+    "learn": [
+      { "title": "Transforms and cameras", "text": "Matrices, projection, and the view from any angle." },
+      { "title": "Meshes and scene graphs", "text": "Loading models and moving whole hierarchies at once." },
+      { "title": "Lighting and shading", "text": "Blinn–Phong and physically based shading, written in WGSL." },
+      { "title": "Textures", "text": "Texture coordinates, filtering, and mipmaps." },
+      { "title": "Curves and animation", "text": "Splines, arc length, and frame-rate-independent motion." },
+      { "title": "Ray tracing", "text": "Shadows and reflections, one ray at a time." }
+    ]
+  },
+  "projects": [
+    {
+      "id": "group1",
+      "slug": "hextech",
+      "title": "Hextech Containment Core",
+      "tagline": "Keep an unstable crystal from overloading.",
+      "premise": "Inside an arcane research lab, three nested brass gimbal rings hold an unstable crystal in place. Raise its instability and watch the rings speed up, the crystal shake, and its light turn from cyan to overload red.",
+      "accent": "#3fd6c6",
+      "page": "/projects/group1/src/assignments/a7-capstone/index.html",
+      "poster": "/posters/group1.jpg",
+      "start": "Drag to orbit the workbench, then use the panel at the top right.",
+      "controls": [
+        { "keys": ["Drag"], "action": "Orbit around the workbench" },
+        { "keys": ["Scroll"], "action": "Zoom in and out" },
+        { "keys": ["Panel"], "action": "Crystal Instability, from calm to critical overload" }
+      ],
+      "techniques": [
+        "Four-level scene graph with per-object normal matrices",
+        "Hand-built procedural meshes: crystal, gimbal rings, window",
+        "Mipmaps generated on the GPU with a blit pass",
+        "Arc-length-parameterized Cardinal spline path",
+        "A point light that follows the crystal"
+      ],
+      "team": [
+        { "name": "Mauri Nicholls", "role": "Scene graph, orbit camera, instability animation, HUD" },
+        { "name": "Rachel Cottle", "role": "Procedural meshes, OBJ model loading, spline path" },
+        { "name": "Sadie Judd", "role": "Shader pipeline, textures and mipmaps, lab props" }
+      ],
+      "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group1",
+      "commit": "31c5e0f6e6c52cd9ab9965dcc69fb42dad5178b9"
+    },
+    {
+      "id": "group2",
+      "slug": "pool",
+      "title": "Pool Table",
+      "tagline": "Line up the cue and break.",
+      "premise": "A full rack of fifteen balls on a regulation table. Aim the cue, set your power, and break. The balls collide, bounce off the rails, and drop into the pockets. Scratch, and the cue ball comes back.",
+      "accent": "#4cc38a",
+      "page": "/projects/group2/src/assignments/A7-Capstone/index.html",
+      "poster": "/posters/group2.jpg",
+      "start": "Set Yaw and Power in the panel, then press Hit.",
+      "controls": [
+        { "keys": ["Drag"], "action": "Orbit the table; with Follow cue on, turn the cue" },
+        { "keys": ["Scroll"], "action": "Zoom in and out" },
+        { "keys": ["Yaw", "Power"], "action": "Aim the cue and set the strike strength" },
+        { "keys": ["Hit"], "action": "Take the shot" },
+        { "keys": ["Reset"], "action": "Rack the balls again" },
+        { "keys": ["Light"], "action": "Move the lamp around the room" }
+      ],
+      "techniques": [
+        "Fixed-timestep rigid-body physics with ball and rail collisions",
+        "OBJ/MTL models for the table and balls",
+        "Blinn–Phong point light with distance falloff",
+        "Procedural felt and wood textures with hand-built mipmaps",
+        "Follow-cue camera that eases behind the shot"
+      ],
+      "team": [
+        { "name": "Lucas Fisher", "role": "Physics engine, collisions and pockets, integration" },
+        { "name": "Ren Holtry", "role": "Pool table model, cue, and strike animation" },
+        { "name": "Darrin Braken", "role": "Room and its textures, lighting controls, aim line" }
+      ],
+      "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group2",
+      "commit": "9f21be2440b9acac3ed68a8b13cf5d45f3c9adf4"
+    },
+    {
+      "id": "group3",
+      "slug": "dungeon",
+      "title": "Dungeon Escape",
+      "tagline": "Find the key. Get past the teeth. Get out.",
+      "premise": "You wake up in a torch-lit prison cell. Open the door, follow the hall, find the skeleton key in the other cell, and use it to get past the giant teeth that guard the exit.",
+      "accent": "#e8a54b",
+      "page": "/projects/group3/src/assignments/a7-capstone/index.html",
+      "poster": "/posters/group3.jpg",
+      "start": "Press Start inside the scene. Esc gives you the mouse back.",
+      "controls": [
+        { "keys": ["Mouse"], "action": "Look around" },
+        { "keys": ["W", "A", "S", "D"], "action": "Walk" },
+        { "keys": ["Shift"], "action": "Sprint" },
+        { "keys": ["C"], "action": "Crouch" },
+        { "keys": ["Space"], "action": "Jump" },
+        { "keys": ["Click"], "action": "Open doors, pick up the key" },
+        { "keys": ["Esc"], "action": "Release the mouse" }
+      ],
+      "techniques": [
+        "Shadow maps for every torch",
+        "Normal mapping with per-triangle tangents",
+        "Blinn–Phong with flickering point lights",
+        "First-person controller with collisions",
+        "Original models and textures, made by the team"
+      ],
+      "team": [
+        { "name": "KJ Weidner", "role": "OBJ import, placement, and scene graph" },
+        { "name": "Hunter Van-Horn", "role": "Shadows, light animation, door and teeth animation" },
+        { "name": "Dexter Ward", "role": "Camera, collisions, interaction, HUD and game logic" },
+        { "name": "Emily McDermott", "role": "Every model and texture in the dungeon" }
+      ],
+      "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group3",
+      "commit": "24d453ec3ba9df8c69ece95eb627631be6d15fbf"
+    },
+    {
+      "id": "group4",
+      "slug": "moons",
+      "title": "Planet of Moons",
+      "tagline": "Walk a desert world under twenty-five moons.",
+      "premise": "Stand on the surface of a planet as it orbits its sun, with twenty-five cratered moons and their own small satellites wheeling overhead. Walk the dunes, jump, and speed up time to watch the sky turn.",
+      "accent": "#e6b27a",
+      "page": "/projects/group4/src/assignments/a7-capstone/index.html",
+      "poster": "/posters/group4.jpg",
+      "start": "Click the scene to capture the mouse. Esc releases it.",
+      "controls": [
+        { "keys": ["Click"], "action": "Capture the mouse" },
+        { "keys": ["Mouse"], "action": "Look around" },
+        { "keys": ["W", "A", "S", "D"], "action": "Walk across the surface" },
+        { "keys": ["Space"], "action": "Jump" },
+        { "keys": ["timeSpeed"], "action": "Speed up or slow down the orbits" }
+      ],
+      "techniques": [
+        "Height-map terrain generated in a compute shader",
+        "Terrain normals from finite differences",
+        "A nine-level scene graph of orbits within orbits",
+        "Per-material Blinn–Phong from a storage buffer",
+        "Walking and gravity on a curved planet"
+      ],
+      "team": [
+        { "name": "Loy Weisen", "role": "First-person camera, compute textures, height-map terrain" },
+        { "name": "Hayden Swain-Schmit", "role": "Planet geometry, moons and orbiters, moon textures" },
+        { "name": "Noah Mazza", "role": "Lighting and materials, spaceship model, terrain normals" }
+      ],
+      "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group4",
+      "commit": "ad4ed6a75e1157e163637978300a4121a5696a0b"
+    }
+  ]
+}

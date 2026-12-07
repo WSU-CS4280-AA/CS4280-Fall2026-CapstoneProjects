@@ -1,0 +1,25 @@
+# BB-8 Material Library
+newmtl White
+Kd 0.94 0.94 0.94
+Ks 0.25 0.25 0.25
+Ns 60.0
+
+newmtl Pink
+Kd 0.99 0.63 0.8
+Ks 0.20 0.20 0.20
+Ns 50.0
+
+newmtl LightGrey
+Kd 0.68 0.70 0.72
+Ks 0.35 0.35 0.35
+Ns 80.0
+
+newmtl DarkGrey
+Kd 0.25 0.27 0.29
+Ks 0.40 0.40 0.40
+Ns 90.0
+
+newmtl BlackGloss
+Kd 0.04 0.04 0.05
+Ks 0.85 0.85 0.85
+Ns 200.0

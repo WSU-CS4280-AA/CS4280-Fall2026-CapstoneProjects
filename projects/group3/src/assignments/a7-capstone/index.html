@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css" />
+    <title>Dungeon</title>
+
+    <!--Fance font-->
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+</head>
+
+<body style="display: flex; gap: 1rem; flex-flow: column nowrap; align-items: center;">
+    <div style="position:relative; width:1200px; height:800px;">
+        <canvas id="dungeonCanvas" style="width: 1200px; height: 800px; border: 1px solid #444"></canvas>
+        <div id="hud" style="position:absolute; bottom:16px; left:20px; display:flex; flex-direction:column; gap:6px; pointer-events:none; font-family:'Uncial Antiqua', fantasy; font-size:1.25rem; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,0.9);">
+            <div id="keyStatus" style="display:none;">Key acquired</div>
+        </div>
+        <div style="position:absolute; top:50%; left:50%; width:4px; height:4px; margin:-2px 0 0 -2px; background:#fff; border-radius:50%; pointer-events:none;"></div>
+        <div id="endScreen" style="position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.85); color:#fff; font-family:'Uncial Antiqua', fantasy; font-size:2.5rem; text-align:center;">
+            You successfully escaped!
+        </div>
+        <div id="overlay" style="position:absolute; inset:0; display:flex;
+            align-items:center; justify-content:center;">
+            <button id="beginButton" style="font-family:'Uncial Antiqua', fantasy; font-size:1.4rem; padding:0.6em 1.6em;
+                    background:#fff; color:#000; border-radius:0.5rem; cursor:pointer;">Start</button>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

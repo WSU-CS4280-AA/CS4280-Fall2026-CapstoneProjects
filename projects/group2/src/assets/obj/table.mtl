@@ -1,0 +1,22 @@
+# Materials for table.obj
+# Kd = base color, Ks = specular strength, Ns = shininess
+
+newmtl Felt
+Kd 0.03 0.36 0.15
+Ks 0.05 0.05 0.05
+Ns 8
+
+newmtl Rail
+Kd 0.30 0.14 0.06
+Ks 0.30 0.30 0.30
+Ns 48
+
+newmtl Leg
+Kd 0.20 0.10 0.04
+Ks 0.25 0.25 0.25
+Ns 32
+
+newmtl Pocket
+Kd 0.02 0.02 0.02
+Ks 0.05 0.05 0.05
+Ns 8

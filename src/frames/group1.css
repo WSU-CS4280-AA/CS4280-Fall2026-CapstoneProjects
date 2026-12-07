@@ -1,0 +1,2 @@
+/* Group 1 already fills the window; nothing to change but the scrollbars. */
+html, body { overflow: hidden; }

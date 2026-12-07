@@ -1,0 +1,8 @@
+/* Group 4: drop the page title and tag, let the canvas fill the frame. */
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0; padding: 0 !important; background: #000; }
+.page { max-width: none !important; height: 100vh; margin: 0 !important; }
+.page > h1, .example-tag { display: none !important; }
+.layout, .example { height: 100%; display: block !important; }
+.canvas-frame { height: 100vh !important; min-height: 0 !important; max-height: none !important; border: 0 !important; border-radius: 0 !important; }
+#myCanvas { width: 100% !important; height: 100% !important; display: block; }
