@@ -3,21 +3,93 @@
     "code": "CS 4280",
     "name": "Computer Graphics",
     "term": "Fall 2026",
+    "next": "Fall 2027",
     "headline": "Four worlds, built from scratch.",
     "intro": "Capstone projects from CS 4280. In four weeks, teams of three and four built real-time 3D scenes in raw WebGPU and WGSL, with their own matrix math, scene graphs, lighting, and textures. No game engines, no 3D libraries.",
     "stats": [
-      { "value": "4", "label": "projects" },
-      { "value": "13", "label": "students" },
-      { "value": "4", "label": "weeks" },
-      { "value": "0", "label": "engines" }
+      {
+        "value": "4",
+        "label": "projects"
+      },
+      {
+        "value": "13",
+        "label": "students"
+      },
+      {
+        "value": "4",
+        "label": "weeks"
+      },
+      {
+        "value": "0",
+        "label": "engines"
+      }
     ],
-    "learn": [
-      { "title": "Transforms and cameras", "text": "Matrices, projection, and the view from any angle." },
-      { "title": "Meshes and scene graphs", "text": "Loading models and moving whole hierarchies at once." },
-      { "title": "Lighting and shading", "text": "Blinn–Phong and physically based shading, written in WGSL." },
-      { "title": "Textures", "text": "Texture coordinates, filtering, and mipmaps." },
-      { "title": "Curves and animation", "text": "Splines, arc length, and frame-rate-independent motion." },
-      { "title": "Ray tracing", "text": "Shadows and reflections, one ray at a time." }
+    "modules": [
+      {
+        "n": "01",
+        "title": "Introduction and Mathematics",
+        "text": "Points, vectors, dot and cross products, and matrices."
+      },
+      {
+        "n": "02",
+        "title": "Raster Images",
+        "text": "Pixels, color spaces, gamma, alpha, and image formats."
+      },
+      {
+        "n": "03",
+        "title": "Transformations and Viewing",
+        "text": "Affine transforms, hierarchies, cameras, and projection."
+      },
+      {
+        "n": "04",
+        "title": "The Graphics Pipeline and WebGPU",
+        "text": "How a GPU draws, and how to drive it with WebGPU and WGSL."
+      },
+      {
+        "n": "05",
+        "title": "Surface Shading",
+        "text": "Lights, Lambert's law, and the Blinn–Phong model."
+      },
+      {
+        "n": "06",
+        "title": "Signal Processing",
+        "text": "Sampling, aliasing, convolution, and filters."
+      },
+      {
+        "n": "07",
+        "title": "Meshes and Scene Graphs",
+        "text": "Triangle meshes, subdivision, scene graphs, and instancing."
+      },
+      {
+        "n": "08",
+        "title": "Texture Mapping",
+        "text": "Mipmaps, normal maps, shadow maps, and procedural noise."
+      },
+      {
+        "n": "09",
+        "title": "Curves",
+        "text": "Bézier curves, splines, arc length, and OBJ models."
+      },
+      {
+        "n": "10",
+        "title": "Ray Tracing",
+        "text": "Rays, intersections, shadows, and reflections."
+      },
+      {
+        "n": "11",
+        "title": "Sampling",
+        "text": "Probability and Monte Carlo integration."
+      },
+      {
+        "n": "12",
+        "title": "Physics-Based Rendering",
+        "text": "Radiometry, BRDFs, path tracing, and HDR."
+      },
+      {
+        "n": "13",
+        "title": "Computer Animation",
+        "text": "Keyframes, quaternions, skinning, physics, and particles."
+      }
     ]
   },
   "projects": [
@@ -26,27 +98,103 @@
       "slug": "hextech",
       "title": "Hextech Containment Core",
       "tagline": "Keep an unstable crystal from overloading.",
-      "premise": "Inside an arcane research lab, three nested brass gimbal rings hold an unstable crystal in place. Raise its instability and watch the rings speed up, the crystal shake, and its light turn from cyan to overload red.",
+      "premise": "Inside an arcane research lab, three nested brass gimbal rings hold an unstable crystal in place. Raise its instability and watch the rings speed up, the crystal shake, and its glow shift from cyan to violet to overload red.",
       "accent": "#3fd6c6",
       "page": "/projects/group1/src/assignments/a7-capstone/index.html",
       "poster": "/posters/group1.jpg",
-      "start": "Drag to orbit the workbench, then use the panel at the top right.",
+      "start": "Drag to look around the workbench. Then raise Crystal Instability in the panel at the top right.",
       "controls": [
-        { "keys": ["Drag"], "action": "Orbit around the workbench" },
-        { "keys": ["Scroll"], "action": "Zoom in and out" },
-        { "keys": ["Panel"], "action": "Crystal Instability, from calm to critical overload" }
+        {
+          "keys": [
+            "Drag"
+          ],
+          "action": "Orbit around the workbench"
+        },
+        {
+          "keys": [
+            "Scroll"
+          ],
+          "action": "Zoom in and out"
+        },
+        {
+          "keys": [
+            "Crystal Instability"
+          ],
+          "action": "Raise it from calm to critical overload",
+          "panel": true
+        }
       ],
       "techniques": [
-        "Four-level scene graph with per-object normal matrices",
-        "Hand-built procedural meshes: crystal, gimbal rings, window",
-        "Mipmaps generated on the GPU with a blit pass",
-        "Arc-length-parameterized Cardinal spline path",
-        "A point light that follows the crystal"
+        {
+          "name": "Scene graph",
+          "detail": "Four nested levels. Turning the outer gimbal ring carries the inner rings with it.",
+          "modules": [
+            "07"
+          ]
+        },
+        {
+          "name": "Normal matrices",
+          "detail": "Each object's inverse-transpose matrix keeps its lighting right when it is scaled unevenly.",
+          "modules": [
+            "03"
+          ]
+        },
+        {
+          "name": "Procedural meshes",
+          "detail": "The crystal, the gimbal rings, the sphere, and the window are built vertex by vertex in code.",
+          "modules": [
+            "07"
+          ]
+        },
+        {
+          "name": "Tiled textures",
+          "detail": "Brick, wood, paper, and stone images repeat across the room's surfaces.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Mipmaps on the GPU",
+          "detail": "Each smaller mip level is drawn from the level above it in a render pass.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "A moving point light",
+          "detail": "The light sits inside the crystal and moves with it as it shakes.",
+          "modules": [
+            "05"
+          ]
+        },
+        {
+          "name": "Driven animation",
+          "detail": "One slider controls the rings' speed and wobble and the crystal's shaking, pulsing, and color.",
+          "modules": [
+            "13"
+          ]
+        },
+        {
+          "name": "Constant-speed spline path",
+          "detail": "A helper droid, loaded from an OBJ file, patrols a Cardinal spline at constant speed using an arc-length table.",
+          "modules": [
+            "09"
+          ]
+        }
       ],
       "team": [
-        { "name": "Mauri Nicholls", "role": "Scene graph, orbit camera, instability animation, HUD" },
-        { "name": "Rachel Cottle", "role": "Procedural meshes, OBJ model loading, spline path" },
-        { "name": "Sadie Judd", "role": "Shader pipeline, textures and mipmaps, lab props" }
+        {
+          "name": "Mauri Nicholls",
+          "role": "Scene graph, orbit camera, instability animation, HUD"
+        },
+        {
+          "name": "Rachel Cottle",
+          "role": "Procedural meshes, OBJ model loading, spline path"
+        },
+        {
+          "name": "Sadie Judd",
+          "role": "Shader pipeline, textures and mipmaps, lab props"
+        }
       ],
       "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group1",
       "commit": "31c5e0f6e6c52cd9ab9965dcc69fb42dad5178b9"
@@ -60,26 +208,122 @@
       "accent": "#4cc38a",
       "page": "/projects/group2/src/assignments/A7-Capstone/index.html",
       "poster": "/posters/group2.jpg",
-      "start": "Set Yaw and Power in the panel, then press Hit.",
+      "start": "Set Yaw and Power in the panel at the top right, then press Hit.",
       "controls": [
-        { "keys": ["Drag"], "action": "Orbit the table; with Follow cue on, turn the cue" },
-        { "keys": ["Scroll"], "action": "Zoom in and out" },
-        { "keys": ["Yaw", "Power"], "action": "Aim the cue and set the strike strength" },
-        { "keys": ["Hit"], "action": "Take the shot" },
-        { "keys": ["Reset"], "action": "Rack the balls again" },
-        { "keys": ["Light"], "action": "Move the lamp around the room" }
+        {
+          "keys": [
+            "Drag"
+          ],
+          "action": "Orbit the table; with Follow cue on, turn the cue"
+        },
+        {
+          "keys": [
+            "Scroll"
+          ],
+          "action": "Zoom in and out"
+        },
+        {
+          "keys": [
+            "Yaw",
+            "Power"
+          ],
+          "action": "Aim the cue and set the strike strength",
+          "panel": true
+        },
+        {
+          "keys": [
+            "Hit"
+          ],
+          "action": "Take the shot",
+          "panel": true
+        },
+        {
+          "keys": [
+            "Reset"
+          ],
+          "action": "Rack the balls again",
+          "panel": true
+        },
+        {
+          "keys": [
+            "Light"
+          ],
+          "action": "Move the lamp around the room",
+          "panel": true
+        }
       ],
       "techniques": [
-        "Fixed-timestep rigid-body physics with ball and rail collisions",
-        "OBJ/MTL models for the table and balls",
-        "Blinn–Phong point light with distance falloff",
-        "Procedural felt and wood textures with hand-built mipmaps",
-        "Follow-cue camera that eases behind the shot"
+        {
+          "name": "Rigid-body physics",
+          "detail": "Ball–ball and ball–rail collisions with friction, stepped 120 times a second so fast balls can't pass through each other.",
+          "modules": [
+            "13"
+          ]
+        },
+        {
+          "name": "Procedural ball patterns",
+          "detail": "Solid and striped balls and their number circles are drawn in the fragment shader from the surface direction.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Procedural textures",
+          "detail": "The felt, the table wood, the floor, and the walls are generated from noise in code, not loaded from photos.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Texture arrays and mipmaps",
+          "detail": "Materials share array textures, and every texture gets a hand-built mip chain.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Blinn–Phong with falloff",
+          "detail": "A point light that dims with distance. You can move it around the room.",
+          "modules": [
+            "05"
+          ]
+        },
+        {
+          "name": "Transforms from physics",
+          "detail": "Each ball's model matrix comes from its physics position and rotation, plus an inverse-transpose for its normals.",
+          "modules": [
+            "03"
+          ]
+        },
+        {
+          "name": "OBJ models",
+          "detail": "The table and balls are loaded from OBJ and MTL files.",
+          "modules": [
+            "09"
+          ]
+        },
+        {
+          "name": "Eased motion",
+          "detail": "The cue strikes and eases back, and the camera eases in behind the shot.",
+          "modules": [
+            "03",
+            "13"
+          ]
+        }
       ],
       "team": [
-        { "name": "Lucas Fisher", "role": "Physics engine, collisions and pockets, integration" },
-        { "name": "Ren Holtry", "role": "Pool table model, cue, and strike animation" },
-        { "name": "Darrin Braken", "role": "Room and its textures, lighting controls, aim line" }
+        {
+          "name": "Lucas Fisher",
+          "role": "Physics engine, collisions and pockets, integration"
+        },
+        {
+          "name": "Ren Holtry",
+          "role": "Pool table model, cue, and strike animation"
+        },
+        {
+          "name": "Darrin Braken",
+          "role": "Room and its textures, lighting controls, aim line"
+        }
       ],
       "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group2",
       "commit": "9f21be2440b9acac3ed68a8b13cf5d45f3c9adf4"
@@ -93,28 +337,133 @@
       "accent": "#e8a54b",
       "page": "/projects/group3/src/assignments/a7-capstone/index.html",
       "poster": "/posters/group3.jpg",
-      "start": "Press Start inside the scene. Esc gives you the mouse back.",
+      "start": "Press Start in the scene. Open your cell door, find the key, and reach the exit. Esc releases the mouse.",
+      "needsKeyboard": true,
       "controls": [
-        { "keys": ["Mouse"], "action": "Look around" },
-        { "keys": ["W", "A", "S", "D"], "action": "Walk" },
-        { "keys": ["Shift"], "action": "Sprint" },
-        { "keys": ["C"], "action": "Crouch" },
-        { "keys": ["Space"], "action": "Jump" },
-        { "keys": ["Click"], "action": "Open doors, pick up the key" },
-        { "keys": ["Esc"], "action": "Release the mouse" }
+        {
+          "keys": [
+            "Mouse"
+          ],
+          "action": "Look around"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Walk"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "action": "Sprint"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "action": "Crouch"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Jump"
+        },
+        {
+          "keys": [
+            "Click"
+          ],
+          "action": "Open doors, pick up the key"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "action": "Release the mouse"
+        }
       ],
       "techniques": [
-        "Shadow maps for every torch",
-        "Normal mapping with per-triangle tangents",
-        "Blinn–Phong with flickering point lights",
-        "First-person controller with collisions",
-        "Original models and textures, made by the team"
+        {
+          "name": "Shadows from every torch",
+          "detail": "Each torch renders the scene six times, once per cube face, into a shadow map. The shader compares depths to find what is in shadow.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Normal mapping",
+          "detail": "Tangents and bitangents computed per triangle turn normal maps into fine detail on stone, wood, and bone.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Lambertian and Blinn–Phong shading",
+          "detail": "Diffuse light with inverse-square falloff, plus a Blinn–Phong highlight.",
+          "modules": [
+            "05",
+            "12"
+          ]
+        },
+        {
+          "name": "Flickering torches",
+          "detail": "Each torch's position, color, and brightness wander a little, within limits.",
+          "modules": [
+            "13"
+          ]
+        },
+        {
+          "name": "Texture arrays and mipmaps",
+          "detail": "Ten materials share two array textures: one for color, with mipmaps, and one for normals.",
+          "modules": [
+            "04",
+            "08"
+          ]
+        },
+        {
+          "name": "Original OBJ models",
+          "detail": "Every model and texture was made by the team, then loaded from OBJ and MTL files.",
+          "modules": [
+            "09"
+          ]
+        },
+        {
+          "name": "Picking with a ray",
+          "detail": "A click casts a ray from the camera and tests it against boxes around the doors and the key.",
+          "modules": [
+            "10"
+          ]
+        },
+        {
+          "name": "First-person controller",
+          "detail": "Walk, sprint, crouch, and jump, with gravity and collisions against the walls.",
+          "modules": [
+            "03",
+            "10"
+          ]
+        }
       ],
       "team": [
-        { "name": "KJ Weidner", "role": "OBJ import, placement, and scene graph" },
-        { "name": "Hunter Van-Horn", "role": "Shadows, light animation, door and teeth animation" },
-        { "name": "Dexter Ward", "role": "Camera, collisions, interaction, HUD and game logic" },
-        { "name": "Emily McDermott", "role": "Every model and texture in the dungeon" }
+        {
+          "name": "KJ Weidner",
+          "role": "OBJ import, placement, and scene graph"
+        },
+        {
+          "name": "Hunter Van-Horn",
+          "role": "Shadows, light animation, door and teeth animation"
+        },
+        {
+          "name": "Dexter Ward",
+          "role": "Camera, collisions, interaction, HUD and game logic"
+        },
+        {
+          "name": "Emily McDermott",
+          "role": "Every model and texture in the dungeon"
+        }
       ],
       "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group3",
       "commit": "24d453ec3ba9df8c69ece95eb627631be6d15fbf"
@@ -128,25 +477,119 @@
       "accent": "#e6b27a",
       "page": "/projects/group4/src/assignments/a7-capstone/index.html",
       "poster": "/posters/group4.jpg",
-      "start": "Click the scene to capture the mouse. Esc releases it.",
+      "start": "Click the scene to capture the mouse, then walk with W A S D. Esc releases the mouse.",
+      "needsKeyboard": true,
       "controls": [
-        { "keys": ["Click"], "action": "Capture the mouse" },
-        { "keys": ["Mouse"], "action": "Look around" },
-        { "keys": ["W", "A", "S", "D"], "action": "Walk across the surface" },
-        { "keys": ["Space"], "action": "Jump" },
-        { "keys": ["timeSpeed"], "action": "Speed up or slow down the orbits" }
+        {
+          "keys": [
+            "Click"
+          ],
+          "action": "Capture the mouse"
+        },
+        {
+          "keys": [
+            "Mouse"
+          ],
+          "action": "Look around"
+        },
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "action": "Walk across the surface"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "action": "Jump"
+        },
+        {
+          "keys": [
+            "timeSpeed"
+          ],
+          "action": "Speed up or slow down the orbits",
+          "panel": true
+        }
       ],
       "techniques": [
-        "Height-map terrain generated in a compute shader",
-        "Terrain normals from finite differences",
-        "A nine-level scene graph of orbits within orbits",
-        "Per-material Blinn–Phong from a storage buffer",
-        "Walking and gravity on a curved planet"
+        {
+          "name": "Noise terrain on the GPU",
+          "detail": "A compute shader samples 3D Perlin noise over a sphere to build a height map.",
+          "modules": [
+            "04",
+            "08"
+          ]
+        },
+        {
+          "name": "Displacement",
+          "detail": "The height map pushes every vertex of the planet outward, raising the dunes.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Normals from finite differences",
+          "detail": "Each normal is the cross product of two tangent directions measured a small step apart.",
+          "modules": [
+            "01",
+            "07"
+          ]
+        },
+        {
+          "name": "Procedural planet texture",
+          "detail": "A second compute shader layers Perlin noise at three scales to color the surface.",
+          "modules": [
+            "08"
+          ]
+        },
+        {
+          "name": "Orbits within orbits",
+          "detail": "An eight-level scene graph. 25 moons orbit the planet, and up to three small orbiters circle each moon.",
+          "modules": [
+            "07"
+          ]
+        },
+        {
+          "name": "Per-material Blinn–Phong",
+          "detail": "Materials live in a storage buffer, and the shader looks each one up by index.",
+          "modules": [
+            "04",
+            "05"
+          ]
+        },
+        {
+          "name": "Walking on a round planet",
+          "detail": "The camera stays on the curved surface wherever you walk, with gravity and jumping.",
+          "modules": [
+            "03",
+            "13"
+          ]
+        },
+        {
+          "name": "OBJ model",
+          "detail": "A low-poly spaceship is loaded from OBJ and MTL files and scaled to size from its bounding box.",
+          "modules": [
+            "09"
+          ]
+        }
       ],
       "team": [
-        { "name": "Loy Weisen", "role": "First-person camera, compute textures, height-map terrain" },
-        { "name": "Hayden Swain-Schmit", "role": "Planet geometry, moons and orbiters, moon textures" },
-        { "name": "Noah Mazza", "role": "Lighting and materials, spaceship model, terrain normals" }
+        {
+          "name": "Loy Weisen",
+          "role": "First-person camera, compute textures, height-map terrain"
+        },
+        {
+          "name": "Hayden Swain-Schmit",
+          "role": "Planet geometry, moons and orbiters, moon textures"
+        },
+        {
+          "name": "Noah Mazza",
+          "role": "Lighting and materials, spaceship model, terrain normals"
+        }
       ],
       "repo": "https://github.com/WSU-CS4280-AA/cs4280-assignment7-capstone-group4",
       "commit": "ad4ed6a75e1157e163637978300a4121a5696a0b"

@@ -38,6 +38,13 @@ global state. It doesn't load until the visitor presses **Launch scene**, and
   Add a `"photo"` to a team member (an image in `public/people/`) to show it in
   place of their initials, and `"links": [{ "label": "GitHub", "url": "..." }]`
   for their links.
+- **Controls:** add `"panel": true` to a control that is in the scene's own panel
+  rather than on the keyboard or mouse. Set `"needsKeyboard": true` on a project
+  that can't be played by touch; phones then show a "Best on a computer" note.
+- **Techniques:** each project lists 6–8 entries as
+  `{ "name", "detail", "modules": ["08"] }`. The module numbers must match
+  `course.modules` in the same file, which follows `lecture-notes/m01`–`m13`.
+  Only list what the code actually does.
 - **Add a project next year:** copy the scene into `projects/<id>/`, add its
   page to `projectPages` in `vite.config.js`, add an entry to `projects.json`,
   add `src/frames/<id>.css`, and add a poster to `public/posters/`.

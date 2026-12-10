@@ -24,19 +24,29 @@
         <span><strong data-course="code"></strong> <span data-course="name"></span></span>
       </a>
       <nav class="topnav" aria-label="Sections">
-        <a href="#/" data-nav="projects">Projects</a>
+        <a href="#/projects" data-nav="projects">Projects</a>
         <a href="#/course" data-nav="course">The course</a>
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <!-- Home view -->
       <section class="view view-home" data-view="home">
         <div class="hero">
           <p class="eyebrow">Capstone showcase · <span data-course="term"></span></p>
           <h1 class="hero-title" data-course="headline"></h1>
-          <p class="hero-intro" data-course="intro"></p>
-          <dl class="stats" id="stats"></dl>
+          <div class="hero-body">
+            <p class="hero-intro" data-course="intro"></p>
+            <aside class="next" aria-label="Next offering">
+              <p class="label">Next offered</p>
+              <p class="next-term" data-course="next"></p>
+              <p class="next-course"><span data-course="code"></span> · <span data-course="name"></span></p>
+              <div class="next-links">
+                <a href="#/projects">See the projects ↓</a>
+                <a href="#/course">What you'll learn →</a>
+              </div>
+            </aside>
+          </div>
         </div>
 
         <div class="section-head" id="projects">
@@ -44,16 +54,17 @@
           <p>Each one runs live in your browser. Pick one to open it.</p>
         </div>
         <ol class="grid" id="project-grid"></ol>
+        <dl class="stats" id="stats"></dl>
 
         <section class="course" id="course" aria-labelledby="course-title">
           <div class="section-head">
             <h2 id="course-title">What the course covers</h2>
             <p>
-              Every technique in these scenes was built up over the semester, one assignment at a
-              time, before the teams put it all together.
+              Thirteen modules, from the math up to animation. Every technique in the projects is
+              tagged with the module that teaches it.
             </p>
           </div>
-          <ul class="learn" id="learn"></ul>
+          <ol class="modules" id="modules"></ol>
         </section>
       </section>
 
@@ -61,55 +72,69 @@
       <section class="view view-project" data-view="project" hidden>
         <nav class="switcher" aria-label="Projects" id="switcher"></nav>
 
-        <div class="stage">
-          <div class="frame" id="frame">
-            <img class="frame-poster" id="frame-poster" alt="" />
-            <div class="frame-cover" id="frame-cover">
-              <button class="launch" id="launch" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-                <span>Launch scene</span>
-              </button>
-              <p class="frame-hint" id="frame-hint"></p>
+        <header class="project-head">
+          <p class="eyebrow" id="project-number"></p>
+          <h1 class="project-title" id="project-title"></h1>
+          <p class="project-tagline" id="project-tagline"></p>
+        </header>
+
+        <div class="stage" id="stage">
+          <div class="stage-main">
+            <div class="frame" id="frame">
+              <img class="frame-poster" id="frame-poster" alt="" />
+              <div class="frame-cover" id="frame-cover">
+                <button class="launch" id="launch" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                  <span>Launch scene</span>
+                </button>
+                <p class="frame-touch" id="frame-touch" hidden>Best on a computer: this scene needs a keyboard and mouse.</p>
+              </div>
+              <div class="frame-nogpu" id="frame-nogpu" hidden>
+                <p class="nogpu-title">This scene needs WebGPU.</p>
+                <p>Open this page in a recent version of Chrome or Edge on a desktop or laptop to run it live.</p>
+              </div>
             </div>
-            <div class="frame-nogpu" id="frame-nogpu" hidden>
-              <p class="nogpu-title">This scene needs WebGPU.</p>
-              <p>Open this page in a recent version of Chrome or Edge on a desktop or laptop to run it live.</p>
+            <div class="frame-bar">
+              <span class="frame-status" id="frame-status">Not running</span>
+              <div class="frame-actions">
+                <button type="button" class="ghost" id="stop" hidden>Stop</button>
+                <button type="button" class="ghost" id="fullscreen" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                  </svg>
+                  Full screen
+                </button>
+              </div>
             </div>
           </div>
-          <div class="frame-bar">
-            <span class="frame-status" id="frame-status">Not running</span>
-            <div class="frame-actions">
-              <button type="button" class="ghost" id="stop" hidden>Stop</button>
-              <button type="button" class="ghost" id="fullscreen" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                </svg>
-                Full screen
-              </button>
+
+          <aside class="guide" aria-labelledby="guide-title">
+            <h2 class="label" id="guide-title">How to play</h2>
+            <p class="guide-start" id="guide-start"></p>
+            <ul class="controls" id="project-controls"></ul>
+            <div id="panel-section">
+              <h3 class="controls-title">In the scene's panel</h3>
+              <ul class="controls" id="panel-controls"></ul>
             </div>
-          </div>
+            <p class="guide-note" id="guide-note">Click the scene to give it the keyboard.</p>
+          </aside>
         </div>
 
         <div class="details">
-          <header class="details-head">
-            <p class="eyebrow" id="project-number"></p>
-            <h1 class="project-title" id="project-title"></h1>
-            <p class="project-premise" id="project-premise"></p>
-          </header>
+          <p class="project-premise" id="project-premise"></p>
 
-          <div class="details-grid">
-            <section aria-labelledby="controls-title">
-              <h2 class="label" id="controls-title">How to play</h2>
-              <ul class="controls" id="project-controls"></ul>
-            </section>
-            <section aria-labelledby="tech-title">
-              <h2 class="label" id="tech-title">Under the hood</h2>
-              <ul class="tech" id="project-tech"></ul>
-            </section>
-          </div>
+          <section aria-labelledby="tech-title">
+            <div class="row-head">
+              <h2 class="label" id="tech-title">Graphics techniques</h2>
+              <a class="row-link" href="#/course">Tags are course modules →</a>
+            </div>
+            <ol class="techniques" id="project-tech"></ol>
+          </section>
 
           <section aria-labelledby="team-title">
-            <h2 class="label" id="team-title">The team</h2>
+            <div class="row-head">
+              <h2 class="label" id="team-title">The team</h2>
+            </div>
             <ul class="team" id="project-team"></ul>
           </section>
 

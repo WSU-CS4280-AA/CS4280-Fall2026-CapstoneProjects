@@ -4,7 +4,6 @@
 
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource/instrument-serif";
 import "./style.css";
 import data from "../data/projects.json";
 
@@ -59,8 +58,18 @@ $("#stats").append(
   ...course.stats.map((s) => h("div", {}, h("dd", {}, s.value), h("dt", {}, s.label))),
 );
 
-$("#learn").append(
-  ...course.learn.map((l) => h("li", {}, h("h3", {}, l.title), h("p", {}, l.text))),
+const moduleTitle = Object.fromEntries(course.modules.map((m) => [m.n, m.title]));
+
+$("#modules").append(
+  ...course.modules.map((m) =>
+    h(
+      "li",
+      { id: `m${m.n}` },
+      h("span", { class: "module-n" }, `M${m.n}`),
+      h("h3", {}, m.title),
+      h("p", {}, m.text),
+    ),
+  ),
 );
 
 $("#project-grid").append(
@@ -107,6 +116,7 @@ const frame = $("#frame");
 const poster = $("#frame-poster");
 const cover = $("#frame-cover");
 const statusEl = $("#frame-status");
+const stage = $("#stage");
 const stopBtn = $("#stop");
 const fullBtn = $("#fullscreen");
 let current = null;
@@ -158,7 +168,7 @@ $("#launch").addEventListener("click", launchScene);
 stopBtn.addEventListener("click", stopScene);
 fullBtn.addEventListener("click", () => {
   if (document.fullscreenElement) document.exitFullscreen();
-  else frame.requestFullscreen?.();
+  else stage.requestFullscreen?.();
   frame.querySelector("iframe")?.contentWindow?.focus();
 });
 // Clicking anywhere on a running scene gives it the keyboard back.
@@ -178,23 +188,47 @@ function renderProject(p) {
   }
 
   poster.src = p.poster;
-  $("#frame-hint").textContent = p.start;
-  $("#project-number").textContent = `Project ${number(i)} · ${p.tagline}`;
+  $("#guide-start").textContent = p.start;
+  $("#project-number").textContent = `Project ${number(i)}`;
   $("#project-title").textContent = p.title;
+  $("#project-tagline").textContent = p.tagline;
   $("#project-premise").textContent = p.premise;
 
-  $("#project-controls").replaceChildren(
-    ...p.controls.map((c) =>
+  const controlRow = (c) =>
+    h(
+      "li",
+      {},
+      h(
+        "span",
+        { class: "keys" },
+        c.keys.map((k) => (c.panel ? h("span", { class: "panel-item" }, k) : h("kbd", {}, k))),
+      ),
+      h("span", { class: "action" }, c.action),
+    );
+  const panel = p.controls.filter((c) => c.panel);
+  $("#project-controls").replaceChildren(...p.controls.filter((c) => !c.panel).map(controlRow));
+  $("#panel-controls").replaceChildren(...panel.map(controlRow));
+  $("#panel-section").hidden = !panel.length;
+  $("#guide-note").hidden = !p.needsKeyboard;
+
+  $("#project-tech").replaceChildren(
+    ...p.techniques.map((t, n) =>
       h(
         "li",
         {},
-        h("span", { class: "keys" }, c.keys.map((k) => h("kbd", {}, k))),
-        h("span", {}, c.action),
+        h("span", { class: "tech-n" }, number(n)),
+        h("h3", {}, t.name),
+        h("p", {}, t.detail),
+        h(
+          "p",
+          { class: "tech-tags" },
+          t.modules.map((m) =>
+            h("a", { href: `#/course/m${m}`, title: moduleTitle[m] }, `M${m} · ${moduleTitle[m]}`),
+          ),
+        ),
       ),
     ),
   );
-
-  $("#project-tech").replaceChildren(...p.techniques.map((t) => h("li", {}, t)));
 
   $("#project-team").replaceChildren(
     ...p.team.map((m) =>
@@ -232,7 +266,7 @@ function renderProject(p) {
   webgpu.then((ok) => {
     $("#frame-nogpu").hidden = ok;
     $("#launch").hidden = !ok;
-    $("#frame-hint").hidden = !ok;
+    $("#frame-touch").hidden = !ok || !current?.needsKeyboard;
     if (!ok) setStatus("WebGPU not available");
   });
 }
@@ -244,6 +278,7 @@ function route() {
   const match = hash.match(/^\/p\/([\w-]+)/);
   const project = match && projects.find((p) => p.slug === match[1]);
 
+  document.body.dataset.page = project ? "project" : "home";
   $('[data-view="home"]').hidden = Boolean(project);
   $('[data-view="project"]').hidden = !project;
   for (const a of document.querySelectorAll(".topnav a")) a.removeAttribute("aria-current");
@@ -259,9 +294,14 @@ function route() {
   stopScene();
   document.body.style.removeProperty("--accent");
   document.title = `${course.code} Capstone Showcase · Real-time WebGPU scenes built by students`;
-  if (hash === "/course") {
+  if (hash.startsWith("/course")) {
     $('[data-nav="course"]').setAttribute("aria-current", "true");
-    requestAnimationFrame(() => $("#course").scrollIntoView());
+    const target = document.getElementById(hash.split("/")[2] ?? "") ?? $("#course");
+    for (const li of document.querySelectorAll("#modules li")) li.classList.toggle("hit", li === target);
+    requestAnimationFrame(() => target.scrollIntoView({ block: target.id === "course" ? "start" : "center" }));
+  } else if (hash === "/projects") {
+    $('[data-nav="projects"]').setAttribute("aria-current", "true");
+    requestAnimationFrame(() => $("#projects").scrollIntoView());
   } else {
     $('[data-nav="projects"]').setAttribute("aria-current", "true");
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -269,4 +309,17 @@ function route() {
 }
 
 window.addEventListener("hashchange", route);
+
+// The hash is the route, so the skip link moves focus itself instead of setting it.
+$(".skip").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#main").focus();
+});
+
+// Following a home-page link again fires no hashchange, so scroll there anyway.
+document.addEventListener("click", (e) => {
+  const href = e.target.closest?.("a")?.getAttribute("href");
+  if (href?.startsWith("#/") && href === location.hash && !href.startsWith("#/p/")) route();
+});
+
 route();
